@@ -1,9 +1,10 @@
-"""Task 1: neural network fundamentals, XOR, and gradient checks."""
 
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
+import sys
 
 import numpy as np
 
@@ -103,6 +104,9 @@ def hand_gradient_and_autograd() -> tuple[float, float]:
     dw = 2.0 * residual * x
     db = 2.0 * residual
 
+    # The bundled Windows Python runtime keeps python312.dll outside PATH.
+    # Keep this handle alive while PyTorch loads its native extension.
+    python_dll_dir = os.add_dll_directory(sys.base_prefix) if os.name == "nt" else None
     import torch
 
     weight = torch.tensor(1.0, requires_grad=True)
